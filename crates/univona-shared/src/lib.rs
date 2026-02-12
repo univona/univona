@@ -6,6 +6,7 @@ pub mod pow;
 pub mod proto;
 pub mod rbac;
 pub mod types;
+pub mod zkp;
 
 pub use auth::{
     AuthChallenge, AuthResponse, AuthToken, DeviceRegistration, RefreshRequest, RegisterRequest,
@@ -19,6 +20,7 @@ pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};
 pub use pow::{PowChallenge, PowSolution};
 pub use rbac::{Permission, Role};
 pub use types::{NxlUuid, UnivonaId};
+pub use zkp::age_proof::{AgeProof, AgeProver, AgeVerifier};
 
 /// Crate version from Cargo.toml.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
