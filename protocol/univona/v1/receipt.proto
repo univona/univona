@@ -1,0 +1,24 @@
+syntax = "proto3";
+package univona.v1;
+
+/// Read receipt — confirms a message was seen by the recipient.
+message ReadReceipt {
+  /// IDs of messages that were read.
+  repeated string message_ids = 1;
+  /// Timestamp when the messages were read.
+  int64 read_at = 2;
+}
+
+/// Typing indicator — shows that a user is typing.
+message TypingIndicator {
+  /// Channel or DM conversation ID.
+  string channel_id = 1;
+  /// Whether the user started or stopped typing.
+  TypingAction action = 2;
+}
+
+enum TypingAction {
+  TYPING_ACTION_UNSPECIFIED = 0;
+  TYPING_ACTION_STARTED = 1;
+  TYPING_ACTION_STOPPED = 2;
+}

@@ -1,0 +1,71 @@
+syntax = "proto3";
+package univona.v1;
+
+/// Decrypted message content — the plaintext inside an Envelope.
+message DecryptedContent {
+  /// Text body (for text messages).
+  string body = 1;
+  /// Attachments (images, files, voice, video).
+  repeated Attachment attachments = 2;
+  /// Quoted/replied-to message.
+  QuotedMessage quote = 3;
+  /// Mentions (user IDs).
+  repeated string mentions = 4;
+  /// Optional link preview.
+  LinkPreview link_preview = 5;
+}
+
+/// File attachment metadata.
+message Attachment {
+  /// Attachment type.
+  AttachmentType attachment_type = 1;
+  /// Remote URL or content ID for fetching.
+  string content_id = 2;
+  /// Encryption key for the attachment (encrypted separately from message).
+  bytes encryption_key = 3;
+  /// HMAC digest of the encrypted attachment.
+  bytes digest = 4;
+  /// MIME type.
+  string mime_type = 5;
+  /// File name.
+  string file_name = 6;
+  /// File size in bytes.
+  uint64 file_size = 7;
+  /// Image/video width (0 if not applicable).
+  uint32 width = 8;
+  /// Image/video height (0 if not applicable).
+  uint32 height = 9;
+  /// Audio/video duration in milliseconds.
+  uint64 duration_ms = 10;
+  /// Thumbnail (small JPEG, inlined).
+  bytes thumbnail = 11;
+}
+
+enum AttachmentType {
+  ATTACHMENT_TYPE_UNSPECIFIED = 0;
+  ATTACHMENT_TYPE_IMAGE = 1;
+  ATTACHMENT_TYPE_VIDEO = 2;
+  ATTACHMENT_TYPE_AUDIO = 3;
+  ATTACHMENT_TYPE_VOICE = 4;
+  ATTACHMENT_TYPE_FILE = 5;
+}
+
+/// Quoted/replied-to message summary.
+message QuotedMessage {
+  /// ID of the quoted message.
+  string message_id = 1;
+  /// Author of the quoted message.
+  string author_id = 2;
+  /// Truncated text preview.
+  string text_preview = 3;
+  /// Attachment thumbnail if applicable.
+  bytes thumbnail = 4;
+}
+
+/// Link preview (OG metadata).
+message LinkPreview {
+  string url = 1;
+  string title = 2;
+  string description = 3;
+  bytes thumbnail = 4;
+}

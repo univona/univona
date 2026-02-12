@@ -1,0 +1,55 @@
+syntax = "proto3";
+package univona.v1;
+
+/// X3DH PreKey bundle for establishing encrypted sessions.
+message PreKeyBundle {
+  /// Identity public key (Ed25519).
+  bytes identity_key = 1;
+  /// Signed prekey (X25519).
+  bytes signed_prekey = 2;
+  /// Signature of signed prekey by identity key.
+  bytes signed_prekey_signature = 3;
+  /// Signed prekey ID.
+  uint32 signed_prekey_id = 4;
+  /// One-time prekey (X25519), if available.
+  bytes one_time_prekey = 5;
+  /// One-time prekey ID.
+  uint32 one_time_prekey_id = 6;
+  /// Device ID that owns this bundle.
+  string device_id = 7;
+}
+
+/// Device certificate — proof that a device belongs to a member.
+message DeviceCertificate {
+  /// Device ID (UUIDv4).
+  string device_id = 1;
+  /// Member ID (UUIDv7).
+  string member_id = 2;
+  /// Device public identity key (Ed25519).
+  bytes device_identity_key = 3;
+  /// Platform (android, ios, macos, windows, linux, web).
+  string platform = 4;
+  /// Human-readable device name.
+  string device_name = 5;
+  /// Certificate creation timestamp.
+  int64 created_at = 6;
+  /// Signature by member's identity key.
+  bytes signature = 7;
+}
+
+/// Announcement that a new device has joined a member's device list.
+message DeviceAnnouncement {
+  DeviceCertificate certificate = 1;
+}
+
+/// Revocation of a device — all sessions with this device should be invalidated.
+message DeviceRevocation {
+  /// Device ID being revoked.
+  string device_id = 1;
+  /// Member ID.
+  string member_id = 2;
+  /// Timestamp of revocation.
+  int64 revoked_at = 3;
+  /// Signature by member's identity key proving authorization.
+  bytes signature = 4;
+}

@@ -1,0 +1,44 @@
+syntax = "proto3";
+package univona.v1;
+
+/// Sender Key distribution message for group E2EE (Signal Sender Keys protocol).
+message SenderKeyDistribution {
+  /// Channel/group ID.
+  string channel_id = 1;
+  /// Distribution ID.
+  string distribution_id = 2;
+  /// Chain ID (iteration).
+  uint32 chain_id = 3;
+  /// Iteration counter.
+  uint32 iteration = 4;
+  /// Chain key material.
+  bytes chain_key = 5;
+  /// Signing key (Ed25519 public key for this sender key).
+  bytes signing_key = 6;
+}
+
+/// Group member change notification.
+message GroupMemberChange {
+  /// Channel/group ID.
+  string channel_id = 1;
+  /// Type of change.
+  GroupChangeType change_type = 2;
+  /// Member IDs affected by this change.
+  repeated string member_ids = 3;
+  /// Member who initiated the change.
+  string initiator_id = 4;
+  /// Timestamp.
+  int64 timestamp = 5;
+}
+
+enum GroupChangeType {
+  GROUP_CHANGE_TYPE_UNSPECIFIED = 0;
+  GROUP_CHANGE_TYPE_MEMBER_ADDED = 1;
+  GROUP_CHANGE_TYPE_MEMBER_REMOVED = 2;
+  GROUP_CHANGE_TYPE_MEMBER_LEFT = 3;
+  GROUP_CHANGE_TYPE_ADMIN_PROMOTED = 4;
+  GROUP_CHANGE_TYPE_ADMIN_DEMOTED = 5;
+  GROUP_CHANGE_TYPE_GROUP_CREATED = 6;
+  GROUP_CHANGE_TYPE_GROUP_RENAMED = 7;
+  GROUP_CHANGE_TYPE_AVATAR_CHANGED = 8;
+}

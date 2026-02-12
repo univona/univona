@@ -1,0 +1,8 @@
+version: v2
+managed:
+  enabled: true
+plugins:
+  - remote: buf.build/community/neoeinstein-prost
+    out: ../crates/univona-shared/src/proto
+    opt:
+      - compile_well_known_types

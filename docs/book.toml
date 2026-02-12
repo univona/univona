@@ -1,0 +1,9 @@
+[book]
+title = "Univona Documentation"
+authors = ["Univona Contributors"]
+language = "zh"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"

@@ -1,0 +1,46 @@
+syntax = "proto3";
+package univona.v1;
+
+import "univona/v1/content.proto";
+
+/// Message envelope — the outermost wrapper for all messages on the wire.
+message Envelope {
+  /// Unique message ID (UUIDv7).
+  string message_id = 1;
+  /// Sender device ID.
+  string sender_device_id = 2;
+  /// Recipient device ID (empty for group messages).
+  string recipient_device_id = 3;
+  /// Channel ID (for group/channel messages).
+  string channel_id = 4;
+  /// Message type discriminator.
+  MessageType message_type = 5;
+  /// Encrypted content (ciphertext).
+  bytes encrypted_content = 6;
+  /// Server-assigned timestamp (milliseconds since epoch).
+  int64 server_timestamp = 7;
+  /// Client-assigned timestamp (milliseconds since epoch).
+  int64 client_timestamp = 8;
+  /// Protocol version.
+  uint32 protocol_version = 9;
+}
+
+/// Discriminator for message content type.
+enum MessageType {
+  MESSAGE_TYPE_UNSPECIFIED = 0;
+  MESSAGE_TYPE_TEXT = 1;
+  MESSAGE_TYPE_IMAGE = 2;
+  MESSAGE_TYPE_FILE = 3;
+  MESSAGE_TYPE_VOICE = 4;
+  MESSAGE_TYPE_VIDEO = 5;
+  MESSAGE_TYPE_STICKER = 6;
+  MESSAGE_TYPE_KEY_EXCHANGE = 10;
+  MESSAGE_TYPE_PREKEY_BUNDLE = 11;
+  MESSAGE_TYPE_SENDER_KEY_DISTRIBUTION = 12;
+  MESSAGE_TYPE_READ_RECEIPT = 20;
+  MESSAGE_TYPE_TYPING_INDICATOR = 21;
+  MESSAGE_TYPE_SYSTEM = 30;
+  MESSAGE_TYPE_GROUP_MEMBER_CHANGE = 31;
+  MESSAGE_TYPE_DEVICE_ANNOUNCEMENT = 40;
+  MESSAGE_TYPE_DEVICE_REVOCATION = 41;
+}
