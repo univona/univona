@@ -2,6 +2,7 @@ pub mod auth;
 pub mod channel;
 pub mod config;
 pub mod error;
+pub mod pow;
 pub mod proto;
 pub mod rbac;
 pub mod types;
@@ -15,6 +16,7 @@ pub use channel::{
 };
 pub use config::{PanelConfig, ServerConfig};
 pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};
+pub use pow::{PowChallenge, PowSolution};
 pub use rbac::{Permission, Role};
 pub use types::{NxlUuid, UnivonaId};
 
