@@ -17,6 +17,15 @@ chrono = { workspace = true }
 thiserror = { workspace = true }
 figment = { workspace = true }
 tracing = { workspace = true }
+bs58 = { workspace = true }
+sha2 = { workspace = true }
+ed25519-dalek = { workspace = true, optional = true }
+axum = { workspace = true, optional = true }
+
+[features]
+default = []
+server = ["axum"]
+crypto = ["ed25519-dalek"]
 
 [build-dependencies]
 prost-build = { workspace = true }
