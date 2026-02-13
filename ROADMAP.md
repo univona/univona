@@ -80,7 +80,7 @@ Foundation     Identity &     P2P Mode       Community      Directory &    Relea
 ### Deliverables / 交付物
 - [x] `univona-core` crate with identity and crypto modules, 90%+ test coverage
 - [x] Can generate identity, display UUID, show mnemonic
-- [ ] Can perform X3DH + Double Ratchet between two local instances
+- [x] Can perform X3DH + Double Ratchet between two local instances
 - [ ] Can encrypt/decrypt group messages with Sender Keys
 - [x] Flutter app: first-launch onboarding flow complete
 - [ ] Benchmark: encryption/decryption throughput on target devices
