@@ -40,15 +40,15 @@ Foundation     Identity &     P2P Mode       Community      Directory &    Relea
 | 0.10 | Server CI pipeline | GitHub Actions workflow for server: compile check, `cargo test`, clippy lint with deny warnings, `sqlx prepare --check` for offline query verification, migration consistency check. Run against a PostgreSQL service container. 服务端 CI 流水线（编译、测试、clippy、数据库迁移检查） |
 
 ### Deliverables / 交付物
-- [ ] Compiling Rust workspace with empty crate skeletons
-- [ ] Flutter app that launches on iOS, Android, macOS, Windows, Linux
-- [ ] `flutter_rust_bridge` FFI calling a hello-world Rust function from Flutter
+- [x] Compiling Rust workspace with empty crate skeletons
+- [x] Flutter app that launches on iOS, Android, macOS, Windows, Linux
+- [x] `flutter_rust_bridge` FFI calling a hello-world Rust function from Flutter
 - [ ] CI/CD green on all platforms
-- [ ] Protocol Buffer `.proto` files for core message types
-- [ ] AGPLv3 LICENSE file
-- [ ] Server crate runs and responds to health check on `GET /healthz`
-- [ ] PostgreSQL schema initialized via `sqlx migrate run`
-- [ ] `docker-compose -f docker-compose.dev.yml up` brings up full dev environment
+- [x] Protocol Buffer `.proto` files for core message types
+- [x] AGPLv3 LICENSE file
+- [x] Server crate runs and responds to health check on `GET /healthz`
+- [x] PostgreSQL schema initialized via `sqlx migrate run`
+- [x] `docker-compose -f docker-compose.dev.yml up` brings up full dev environment
 - [ ] Server CI pipeline passes on every PR
 
 ---
@@ -78,15 +78,15 @@ Foundation     Identity &     P2P Mode       Community      Directory &    Relea
 | 1.13 | Server shared layer foundation | Build shared server infrastructure: unified error handling with structured error codes (`AppError` enum mapped to HTTP status), configuration management (`univona.toml` + environment variable overrides), standardized JSON API response envelope (`{"ok": bool, "data": ..., "error": ...}`), request ID tracing propagation. 服务端共享层基础：统一错误处理、配置管理、API 响应格式、请求追踪 |
 
 ### Deliverables / 交付物
-- [ ] `univona-core` crate with identity and crypto modules, 90%+ test coverage
-- [ ] Can generate identity, display UUID, show mnemonic
+- [x] `univona-core` crate with identity and crypto modules, 90%+ test coverage
+- [x] Can generate identity, display UUID, show mnemonic
 - [ ] Can perform X3DH + Double Ratchet between two local instances
 - [ ] Can encrypt/decrypt group messages with Sender Keys
-- [ ] Flutter app: first-launch onboarding flow complete
+- [x] Flutter app: first-launch onboarding flow complete
 - [ ] Benchmark: encryption/decryption throughput on target devices
-- [ ] Server authenticates clients via UUID challenge-response protocol
-- [ ] Prekey bundle REST API functional with integration tests
-- [ ] Unified error handling and API response format adopted across all server endpoints
+- [x] Server authenticates clients via UUID challenge-response protocol
+- [x] Prekey bundle REST API functional with integration tests
+- [x] Unified error handling and API response format adopted across all server endpoints
 
 ### Key Risks / 关键风险
 - Secure hardware API differences across platforms may cause edge cases
