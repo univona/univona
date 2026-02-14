@@ -13,7 +13,7 @@ pub use auth::{
 };
 pub use channel::{
     AddChannelMemberRequest, ChannelMemberResponse, ChannelResponse, ChannelType,
-    CreateChannelRequest, UpdateChannelRequest,
+    CreateChannelRequest, EncryptionPolicy, UpdateChannelRequest, UpdateEncryptionPolicyRequest,
 };
 pub use config::{PanelConfig, ServerConfig};
 pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};

@@ -6,6 +6,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "../../protocol/univona/v1/group.proto",
         "../../protocol/univona/v1/receipt.proto",
         "../../protocol/univona/v1/system.proto",
+        "../../protocol/univona/v1/channel_policy.proto",
     ];
 
     let includes = &["../../protocol"];

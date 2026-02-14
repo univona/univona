@@ -45,6 +45,7 @@ pub enum Permission {
     // 管理权限
     ViewAuditLog,
     ManageServer,
+    ManageChannelEncryption,
 }
 
 impl Role {
@@ -71,6 +72,7 @@ impl Role {
             Permission::ManageRoles => *self >= Role::Admin,
             Permission::ManageMedia => *self >= Role::Admin,
             Permission::ViewAuditLog => *self >= Role::Admin,
+            Permission::ManageChannelEncryption => *self >= Role::Admin,
 
             // 所有者权限
             Permission::ManageServer => *self >= Role::Owner,
@@ -118,6 +120,8 @@ mod tests {
         assert!(Role::Owner.has_permission(Permission::ManageServer));
         assert!(!Role::Admin.has_permission(Permission::ManageServer));
         assert!(Role::Admin.has_permission(Permission::CreateChannel));
+        assert!(Role::Admin.has_permission(Permission::ManageChannelEncryption));
+        assert!(!Role::Moderator.has_permission(Permission::ManageChannelEncryption));
         assert!(Role::Moderator.has_permission(Permission::KickMember));
         assert!(!Role::Member.has_permission(Permission::KickMember));
         assert!(Role::Member.has_permission(Permission::SendMessage));

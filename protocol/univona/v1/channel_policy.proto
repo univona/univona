@@ -1,0 +1,14 @@
+syntax = "proto3";
+package univona.v1;
+
+/// Encryption policy for a channel, determining how messages are handled.
+enum ChannelEncryptionPolicy {
+  /// Unspecified — treat as plaintext.
+  CHANNEL_ENCRYPTION_POLICY_UNSPECIFIED = 0;
+  /// Mode B: Messages are stored and transmitted in plaintext.
+  CHANNEL_ENCRYPTION_POLICY_PLAINTEXT = 1;
+  /// Mode A: End-to-end encryption required (X3DH + Double Ratchet).
+  CHANNEL_ENCRYPTION_POLICY_E2E_REQUIRED = 2;
+  /// Mode C: Admin-initiated encryption (same protocol as Mode A).
+  CHANNEL_ENCRYPTION_POLICY_ADMIN_ENCRYPTED = 3;
+}

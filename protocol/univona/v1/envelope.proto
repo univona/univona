@@ -23,6 +23,8 @@ message Envelope {
   int64 client_timestamp = 8;
   /// Protocol version.
   uint32 protocol_version = 9;
+  /// Whether the content is end-to-end encrypted.
+  bool is_encrypted = 10;
 }
 
 /// Discriminator for message content type.
