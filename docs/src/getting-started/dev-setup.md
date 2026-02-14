@@ -1,5 +1,5 @@
-# Development Setup
+# 开发环境搭建
 
-Instructions for setting up a local development environment.
+搭建本地开发环境的说明。
 
-> Coming soon.
+> 即将推出。

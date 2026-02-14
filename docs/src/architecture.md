@@ -1,5 +1,5 @@
-# Architecture
+# 架构
 
-An overview of the Univona system architecture.
+Univona 系统架构概述。
 
-> Coming soon.
+> 即将推出。

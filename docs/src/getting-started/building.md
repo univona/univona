@@ -1,5 +1,5 @@
-# Building
+# 构建
 
-Instructions for building Univona from source.
+从源码构建 Univona 的说明。
 
-> Coming soon.
+> 即将推出。

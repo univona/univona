@@ -1,5 +1,5 @@
-# Contributing
+# 贡献指南
 
-Guidelines for contributing to Univona.
+为 Univona 做贡献的指南。
 
-> Coming soon.
+> 即将推出。

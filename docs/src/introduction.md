@@ -1,5 +1,5 @@
-# Introduction
+# 简介
 
-Welcome to the Univona documentation.
+欢迎阅读 Univona 文档。
 
-> Coming soon.
+> 即将推出。

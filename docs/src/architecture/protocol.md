@@ -1,5 +1,5 @@
-# Protocol
+# 协议
 
-Details on the Univona communication protocol.
+Univona 通信协议详情。
 
-> Coming soon.
+> 即将推出。

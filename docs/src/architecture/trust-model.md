@@ -1,91 +1,91 @@
-# Three-Layer Trust Model
+# 三层信任模型
 
-Univona supports three distinct encryption modes for channels, giving community administrators explicit control over the privacy/compliance trade-off.
+Univona 支持三种不同的频道加密模式，使社区管理员可以在隐私与合规之间进行明确的权衡控制。
 
-## Modes
+## 模式
 
-### Mode A — P2P End-to-End Encryption (`e2e_required`)
+### 模式 A — 点对点端到端加密 (`e2e_required`)
 
-- **Protocol**: X3DH key exchange + Double Ratchet (Signal protocol).
-- **Server role**: Zero-knowledge relay. The daemon stores only opaque ciphertext; it cannot read, index, or search message content.
-- **Security guarantee**: Forward secrecy, post-compromise security, deniability.
-- **Who can read**: Only the intended recipient's device.
-- **Use case**: High-privacy communities, whistleblower channels, sensitive DMs.
+- **协议**: X3DH 密钥交换 + Double Ratchet（Signal 协议）。
+- **服务器角色**: 零知识中继。守护进程仅存储不透明的密文，无法读取、索引或搜索消息内容。
+- **安全保证**: 前向保密、妥协后安全、可否认性。
+- **谁可以读取**: 仅目标接收者的设备。
+- **使用场景**: 高隐私社区、举报人频道、敏感私信。
 
-### Mode B — Server-Routed Plaintext (`plaintext`, default)
+### 模式 B — 服务器路由的明文 (`plaintext`，默认)
 
-- **Protocol**: Messages are transmitted and stored in plaintext on the daemon.
-- **Server role**: Full content visibility. Messages are archived in `plaintext_content` for compliance, audit, full-text search, and plugin access.
-- **Security guarantee**: TLS in transit; at-rest protection depends on infrastructure.
-- **Who can read**: Server operator, community admins with `ViewAuditLog` permission.
-- **Use case**: Public communities, regulated industries, customer support.
+- **协议**: 消息以明文形式在守护进程上传输和存储。
+- **服务器角色**: 完全的内容可见性。消息以明文存档在 `plaintext_content` 中，用于合规、审计、全文搜索和插件访问。
+- **安全保证**: 传输中使用 TLS；静态数据保护取决于基础设施。
+- **谁可以读取**: 服务器运营者、拥有 `ViewAuditLog` 权限的社区管理员。
+- **使用场景**: 公开社区、受监管行业、客户支持。
 
-### Mode C — Admin-Enabled Encryption (`admin_encrypted`)
+### 模式 C — 管理员启用的加密 (`admin_encrypted`)
 
-- **Protocol**: Same as Mode A (X3DH + Double Ratchet).
-- **Server role**: Same as Mode A (zero-knowledge relay).
-- **Difference from Mode A**: The encryption is *admin-initiated* rather than protocol-enforced. The admin explicitly opts in to encryption and acknowledges they are giving up server-side audit capability.
-- **Who can read**: Only participants with session keys.
-- **Use case**: Admin who wants privacy for their community but doesn't require the protocol-level guarantee.
+- **协议**: 与模式 A 相同（X3DH + Double Ratchet）。
+- **服务器角色**: 与模式 A 相同（零知识中继）。
+- **与模式 A 的区别**: 加密是由*管理员发起*的，而非协议强制的。管理员明确选择启用加密，并承认放弃服务器端审计能力。
+- **谁可以读取**: 仅持有会话密钥的参与者。
+- **使用场景**: 管理员希望为其社区提供隐私保护，但不需要协议级别保证的场景。
 
-## Data Flow
+## 数据流
 
 ```
-Mode B (plaintext):
-  Client → [plaintext envelope] → Daemon → stores plaintext_content, is_encrypted=false
-                                         → relays to recipient
+模式 B（明文）:
+  客户端 → [明文信封] → 守护进程 → 存储 plaintext_content, is_encrypted=false
+                                   → 中继给接收者
 
-Mode A / C (encrypted):
-  Client → [encrypted envelope, is_encrypted=true] → Daemon → stores ciphertext only, plaintext_content=NULL
-                                                             → relays to recipient
-  Recipient → decrypts locally with Double Ratchet session
+模式 A / C（加密）:
+  客户端 → [加密信封, is_encrypted=true] → 守护进程 → 仅存储密文, plaintext_content=NULL
+                                                     → 中继给接收者
+  接收者 → 使用 Double Ratchet 会话在本地解密
 ```
 
-## Threat Model
+## 威胁模型
 
-| Threat                        | Mode A | Mode B | Mode C |
+| 威胁                          | 模式 A | 模式 B | 模式 C |
 |-------------------------------|--------|--------|--------|
-| Server compromise reads msgs  | Safe   | Exposed| Safe   |
-| MITM on TLS                   | Safe   | Exposed| Safe   |
-| Admin reads messages          | Safe   | Can    | Safe   |
-| Law enforcement subpoena      | No plaintext | Has plaintext | No plaintext |
-| Rogue plugin reads content    | No (content=None) | Yes | No (content=None) |
-| Forward secrecy               | Yes    | No     | Yes    |
-| Message searchability (server)| No     | Yes    | No     |
+| 服务器被攻破后消息被读取       | 安全   | 暴露   | 安全   |
+| TLS 中间人攻击                | 安全   | 暴露   | 安全   |
+| 管理员读取消息                | 安全   | 可以   | 安全   |
+| 执法机关传票                  | 无明文 | 有明文 | 无明文 |
+| 恶意插件读取内容              | 否（content=None） | 是 | 否（content=None） |
+| 前向保密                      | 是     | 否     | 是     |
+| 消息可搜索性（服务器端）       | 否     | 是     | 否     |
 
-## Security Properties
+## 安全属性
 
-- **Forward secrecy** (Mode A/C): Compromise of long-term keys does not reveal past messages.
-- **Post-compromise security** (Mode A/C): After a session key compromise, security is restored after a few message exchanges via ratchet.
-- **Deniability** (Mode A/C): Ciphertexts cannot be proven to come from a specific sender to a third party.
-- **Compliance readiness** (Mode B): Full plaintext archive for regulatory requirements.
+- **前向保密**（模式 A/C）: 长期密钥的泄露不会暴露过去的消息。
+- **妥协后安全**（模式 A/C）: 会话密钥被泄露后，通过棘轮机制在几次消息交换后即可恢复安全性。
+- **可否认性**（模式 A/C）: 密文无法向第三方证明来自特定发送者。
+- **合规就绪**（模式 B）: 完整的明文存档以满足监管要求。
 
-## User Consent Model
+## 用户同意模型
 
-- Joining a server constitutes consent to that server's data policy.
-- When a user first connects to a server running in Mode B (plaintext), the client displays a one-time privacy notice: *"This server stores messages in plaintext. The server operator can read your messages."*
-- The user's acknowledgment is persisted in `SharedPreferences` per server, so the dialog is shown only once.
-- Mode A/C channels show a green lock badge; Mode B channels show a gray shield badge.
+- 加入服务器即表示同意该服务器的数据政策。
+- 当用户首次连接到运行模式 B（明文）的服务器时，客户端会显示一次性隐私通知：*"此服务器以明文形式存储消息。服务器运营者可以读取您的消息。"*
+- 用户的确认信息按服务器持久化存储在 `SharedPreferences` 中，因此该对话框仅显示一次。
+- 模式 A/C 频道显示绿色锁标识；模式 B 频道显示灰色盾牌标识。
 
-## Plugin Interaction
+## 插件交互
 
-Plugins receive a `PluginEvent::MessageReceived` event. The `content` field behavior varies by mode:
+插件接收 `PluginEvent::MessageReceived` 事件。`content` 字段的行为因模式而异：
 
-| Mode | `content` field |
+| 模式 | `content` 字段 |
 |------|-----------------|
-| B (plaintext) | `Some(plaintext_string)` |
-| A (e2e_required) | `None` — plugin cannot access encrypted content |
-| C (admin_encrypted) | `None` — same as Mode A |
+| B（明文） | `Some(plaintext_string)` |
+| A（e2e_required） | `None` — 插件无法访问加密内容 |
+| C（admin_encrypted） | `None` — 与模式 A 相同 |
 
-Plugins that require message content (e.g., moderation bots) should only be deployed on Mode B channels.
+需要消息内容的插件（例如内容审核机器人）应仅部署在模式 B 频道上。
 
 ## RBAC
 
-Changing a channel's encryption policy requires the `ManageChannelEncryption` permission, which is granted to `Admin` and `Owner` roles.
+更改频道的加密策略需要 `ManageChannelEncryption` 权限，该权限授予 `Admin` 和 `Owner` 角色。
 
 ## API
 
-### Set Encryption Policy
+### 设置加密策略
 
 ```
 PUT /api/v1/channels/{id}/encryption-policy
@@ -93,13 +93,13 @@ Content-Type: application/json
 Authorization: Bearer <token>
 
 {
-  "encryption_policy": "e2e_required"  // or "plaintext", "admin_encrypted"
+  "encryption_policy": "e2e_required"  // 或 "plaintext", "admin_encrypted"
 }
 ```
 
-### Response
+### 响应
 
-The `ChannelResponse` object includes an `encryption_policy` field:
+`ChannelResponse` 对象包含一个 `encryption_policy` 字段：
 
 ```json
 {
@@ -110,32 +110,32 @@ The `ChannelResponse` object includes an `encryption_policy` field:
 }
 ```
 
-## Database Schema
+## 数据库架构
 
 ```sql
--- Added to channels table
+-- 添加到 channels 表
 ALTER TABLE channels ADD COLUMN encryption_policy VARCHAR(32) NOT NULL DEFAULT 'plaintext';
 
--- Added to messages table
+-- 添加到 messages 表
 ALTER TABLE messages ADD COLUMN plaintext_content TEXT;
 ALTER TABLE messages ADD COLUMN is_encrypted BOOLEAN NOT NULL DEFAULT false;
 ```
 
-## Migration Path
+## 迁移路径
 
-1. All existing channels default to `plaintext` (Mode B), preserving current behavior.
-2. All existing messages default to `is_encrypted = false`.
-3. Admins can switch channels to `e2e_required` or `admin_encrypted` at any time.
-4. Switching from encrypted → plaintext does **not** retroactively decrypt old messages.
-5. Switching from plaintext → encrypted does **not** retroactively encrypt old messages.
+1. 所有现有频道默认为 `plaintext`（模式 B），保持当前行为。
+2. 所有现有消息默认为 `is_encrypted = false`。
+3. 管理员可以随时将频道切换为 `e2e_required` 或 `admin_encrypted`。
+4. 从加密切换到明文**不会**追溯解密旧消息。
+5. 从明文切换到加密**不会**追溯加密旧消息。
 
-## Wire Protocol
+## 线路协议
 
-The `Envelope` protobuf gains a `bool is_encrypted = 10` field. Clients set this based on the channel's encryption policy before sending. The daemon uses this flag plus the channel policy to determine storage behavior.
+`Envelope` protobuf 新增了一个 `bool is_encrypted = 10` 字段。客户端在发送前根据频道的加密策略设置此字段。守护进程使用此标志和频道策略来确定存储行为。
 
 ```protobuf
 message Envelope {
-  // ... existing fields ...
+  // ... 现有字段 ...
   bool is_encrypted = 10;
 }
 
@@ -147,10 +147,10 @@ enum ChannelEncryptionPolicy {
 }
 ```
 
-## Client Behavior Summary
+## 客户端行为摘要
 
-| Channel Policy | Send | Receive |
+| 频道策略 | 发送 | 接收 |
 |---------------|------|---------|
-| `plaintext` | Always send plaintext, `is_encrypted=false` | Display content directly |
-| `e2e_required` | Must encrypt via Double Ratchet, `is_encrypted=true` | Decrypt via Double Ratchet |
-| `admin_encrypted` | Must encrypt via Double Ratchet, `is_encrypted=true` | Decrypt via Double Ratchet |
+| `plaintext` | 始终发送明文，`is_encrypted=false` | 直接显示内容 |
+| `e2e_required` | 必须通过 Double Ratchet 加密，`is_encrypted=true` | 通过 Double Ratchet 解密 |
+| `admin_encrypted` | 必须通过 Double Ratchet 加密，`is_encrypted=true` | 通过 Double Ratchet 解密 |

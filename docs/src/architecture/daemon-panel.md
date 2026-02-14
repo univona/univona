@@ -1,40 +1,40 @@
-# Daemon & Panel Architecture
+# Daemon 与 Panel 架构
 
-Univona adopts a **Daemon + Panel** split architecture. This design decouples the game-server management core from the web management interface, enabling flexible deployment topologies that range from a single all-in-one machine to a fleet of distributed nodes.
+Univona 采用 **Daemon + Panel** 分离式架构。该设计将游戏服务器管理核心与 Web 管理界面解耦，支持灵活的部署拓扑，从单机一体化部署到分布式多节点集群均可适用。
 
-## Core Concepts
+## 核心概念
 
-### Daemon (守护进程)
+### Daemon（守护进程）
 
-The **Daemon** is a lightweight, community-oriented core process responsible for directly managing game-server instances on a single host. Its responsibilities include:
+**Daemon** 是一个轻量级、面向社区的核心进程，负责在单台主机上直接管理游戏服务器实例。其职责包括：
 
-- Starting, stopping, and monitoring game-server processes
-- Streaming console I/O (stdin / stdout / stderr)
-- Collecting host-level metrics (CPU, memory, disk, network)
-- Executing file operations on the instance working directory
-- Exposing a local HTTP API that the Panel consumes
+- 启动、停止和监控游戏服务器进程
+- 流式传输控制台 I/O（stdin / stdout / stderr）
+- 采集主机级指标（CPU、内存、磁盘、网络）
+- 在实例工作目录中执行文件操作
+- 暴露供 Panel 消费的本地 HTTP API
 
-Each Daemon instance manages game servers that run on the **same machine** as the Daemon itself. The Daemon is intentionally kept small and self-contained so that it can be deployed on minimal-resource VPS nodes or dedicated game-server boxes without pulling in unnecessary dependencies.
+每个 Daemon 实例管理运行在**同一台机器**上的游戏服务器。Daemon 有意保持精简和自包含，因此可以部署在资源有限的 VPS 节点或专用游戏服务器上，而无需引入不必要的依赖。
 
-> Design inspiration: the Daemon role is conceptually similar to MCSManager's daemon component, but re-implemented in Rust for lower resource usage and better concurrency.
+> 设计灵感：Daemon 的角色在概念上类似于 MCSManager 的 daemon 组件，但使用 Rust 重新实现，以获得更低的资源占用和更好的并发性能。
 
-### Panel (管理面板)
+### Panel（管理面板）
 
-The **Panel** is the centralized management hub. It provides:
+**Panel** 是集中式管理中心。它提供：
 
-- A web-based UI for administrators and users
-- Authentication, authorization, and multi-user management
-- Aggregated views across all connected Daemons
-- Scheduling, task automation, and event-driven workflows
-- A unified REST / gRPC API surface for external integrations
+- 面向管理员和用户的 Web UI
+- 认证、授权和多用户管理
+- 跨所有已连接 Daemon 的聚合视图
+- 调度、任务自动化和事件驱动的工作流
+- 统一的 REST / gRPC API 接口，用于外部集成
 
-The Panel does **not** manage game-server processes directly. Instead, it communicates with one or more Daemons over the network to carry out operations.
+Panel **不会**直接管理游戏服务器进程。相反，它通过网络与一个或多个 Daemon 通信来执行操作。
 
-## Deployment Topologies
+## 部署拓扑
 
-### 1. Official Server (All-in-One)
+### 1. 官方服务器（一体化部署）
 
-The simplest deployment bundles a **Panel** and a **local Daemon** into a single binary / process group. This is the recommended setup for users who run everything on one machine:
+最简单的部署方式是将 **Panel** 和**本地 Daemon** 打包到单个二进制文件/进程组中。这是在单台机器上运行所有组件的推荐方案：
 
 ```
 ┌─────────────────────────────────┐
@@ -49,11 +49,11 @@ The simplest deployment bundles a **Panel** and a **local Daemon** into a single
 └─────────────────────────────────┘
 ```
 
-In this mode, the Panel communicates with the co-located Daemon over a loopback HTTP connection (`127.0.0.1`). From the Panel's perspective, the local Daemon is no different from a remote one.
+在此模式下，Panel 通过回环 HTTP 连接（`127.0.0.1`）与同机 Daemon 通信。从 Panel 的角度来看，本地 Daemon 与远程 Daemon 没有区别。
 
-### 2. Distributed Deployment
+### 2. 分布式部署
 
-For larger setups, the Panel runs on a central management node while standalone Daemons are deployed independently across multiple machines:
+对于更大规模的部署，Panel 运行在中央管理节点上，而独立的 Daemon 分别部署在多台机器上：
 
 ```
                  ┌───────────┐
@@ -69,32 +69,32 @@ For larger setups, the Panel runs on a central management node while standalone 
       Game Servers   Game Servers   Game Servers
 ```
 
-Each Daemon registers with the Panel and maintains a persistent connection. The Panel orchestrates operations across all nodes through a uniform HTTP API.
+每个 Daemon 向 Panel 注册并维持持久连接。Panel 通过统一的 HTTP API 在所有节点上编排操作。
 
-### 3. Standalone Daemon
+### 3. 独立 Daemon
 
-A Daemon can also run in headless mode with no Panel attached. In this scenario an operator interacts with the Daemon exclusively through its local HTTP API or CLI. This is useful for:
+Daemon 也可以在无 Panel 连接的无头模式下运行。在此场景中，运维人员仅通过其本地 HTTP API 或 CLI 与 Daemon 交互。适用于：
 
-- CI / testing environments
-- Embedding Univona's process management into a larger system
-- Environments where the web UI is unnecessary
+- CI / 测试环境
+- 将 Univona 的进程管理嵌入到更大的系统中
+- 不需要 Web UI 的环境
 
-## Panel <-> Daemon Communication
+## Panel <-> Daemon 通信
 
-All communication between the Panel and Daemons uses **HTTP API** calls:
+Panel 与 Daemon 之间的所有通信均使用 **HTTP API** 调用：
 
-| Aspect | Detail |
+| 方面 | 详情 |
 |---|---|
-| Transport | HTTP/1.1 or HTTP/2 (TLS optional) |
-| Authentication | Shared secret / token-based |
-| Direction | Panel initiates requests to Daemon |
-| Real-time events | WebSocket upgrade for console streaming and push notifications |
+| 传输层 | HTTP/1.1 或 HTTP/2（可选 TLS） |
+| 认证 | 共享密钥 / 基于令牌 |
+| 方向 | Panel 向 Daemon 发起请求 |
+| 实时事件 | 通过 WebSocket 升级实现控制台流式传输和推送通知 |
 
-The Daemon exposes a versioned REST API (e.g. `/api/v1/...`). The Panel stores the address and credentials for each registered Daemon and fans out requests as needed.
+Daemon 暴露版本化的 REST API（例如 `/api/v1/...`）。Panel 存储每个已注册 Daemon 的地址和凭据，并按需扇出请求。
 
-## Design Principles
+## 设计原则
 
-1. **Loose coupling** -- The Panel and Daemon can be upgraded independently as long as they share a compatible API version.
-2. **Minimal Daemon** -- The Daemon carries no web UI, no database, and no user management. It is a pure process-management agent.
-3. **Horizontal scaling** -- Adding capacity means deploying another Daemon; the Panel handles aggregation.
-4. **Secure by default** -- All cross-network Panel-Daemon traffic should be encrypted. Local (loopback) traffic may opt out for performance.
+1. **松耦合** -- Panel 和 Daemon 可以独立升级，只要它们共享兼容的 API 版本。
+2. **精简 Daemon** -- Daemon 不携带 Web UI、数据库或用户管理功能。它是一个纯粹的进程管理代理。
+3. **水平扩展** -- 扩容只需部署另一个 Daemon；Panel 负责聚合。
+4. **默认安全** -- 所有跨网络的 Panel-Daemon 流量应加密。本地（回环）流量可选择不加密以提升性能。

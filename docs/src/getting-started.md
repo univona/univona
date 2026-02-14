@@ -1,5 +1,5 @@
-# Getting Started
+# 快速开始
 
-How to get up and running with Univona.
+如何启动并运行 Univona。
 
-> Coming soon.
+> 即将推出。
