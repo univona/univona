@@ -15,7 +15,7 @@ pub use channel::{
     AddChannelMemberRequest, ChannelMemberResponse, ChannelResponse, ChannelType,
     CreateChannelRequest, EncryptionPolicy, UpdateChannelRequest, UpdateEncryptionPolicyRequest,
 };
-pub use config::{PanelConfig, ServerConfig};
+pub use config::{ApnsConfig, FcmConfig, PanelConfig, PushConfig, ServerConfig};
 pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};
 pub use pow::{PowChallenge, PowSolution};
 pub use rbac::{Permission, Role};

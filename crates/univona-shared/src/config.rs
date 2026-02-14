@@ -35,6 +35,37 @@ impl Default for LogConfig {
     }
 }
 
+// ── Push notification configuration ──
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PushConfig {
+    pub fcm: Option<FcmConfig>,
+    pub apns: Option<ApnsConfig>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FcmConfig {
+    /// Google Cloud project ID.
+    pub project_id: String,
+    /// Path to the service account JSON file.
+    pub service_account_path: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApnsConfig {
+    /// Path to the .p8 private key file.
+    pub key_path: String,
+    /// Key ID from Apple Developer portal.
+    pub key_id: String,
+    /// Team ID from Apple Developer portal.
+    pub team_id: String,
+    /// App bundle ID (used as APNs topic).
+    pub bundle_id: String,
+    /// Whether to use the sandbox environment.
+    #[serde(default)]
+    pub sandbox: bool,
+}
+
 // ── Daemon configuration ──
 
 /// Configuration for Univona Daemon (lightweight community core).
@@ -50,6 +81,8 @@ pub struct ServerConfig {
     pub redis: Option<RedisConfig>,
     #[serde(default)]
     pub log: LogConfig,
+    #[serde(default)]
+    pub push: Option<PushConfig>,
 }
 
 impl ServerConfig {
