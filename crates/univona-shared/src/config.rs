@@ -66,6 +66,25 @@ pub struct ApnsConfig {
     pub sandbox: bool,
 }
 
+// ── Security configuration ──
+
+/// 安全相关配置
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SecurityConfig {
+    /// 允许的 CORS 源列表（默认 ["http://localhost:3000"]）
+    /// 配置 ["*"] 则等同于 allow_origin(Any)，仅建议开发环境使用
+    #[serde(default = "default_cors_origins")]
+    pub cors_origins: Vec<String>,
+}
+
+impl Default for SecurityConfig {
+    fn default() -> Self {
+        Self {
+            cors_origins: default_cors_origins(),
+        }
+    }
+}
+
 // ── Daemon configuration ──
 
 /// Configuration for Univona Daemon (lightweight community core).
@@ -83,6 +102,8 @@ pub struct ServerConfig {
     pub log: LogConfig,
     #[serde(default)]
     pub push: Option<PushConfig>,
+    #[serde(default)]
+    pub security: SecurityConfig,
 }
 
 impl ServerConfig {
@@ -141,4 +162,8 @@ fn default_max_connections() -> u32 {
 
 fn default_log_level() -> String {
     "info".to_string()
+}
+
+fn default_cors_origins() -> Vec<String> {
+    vec!["http://localhost:3000".to_string()]
 }
