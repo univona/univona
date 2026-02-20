@@ -210,11 +210,37 @@ univona/
 ├── docs/                        # mdBook 项目文档
 │   ├── book.toml
 │   └── src/
-│       ├── SUMMARY.md
-│       ├── introduction.md
-│       ├── getting-started.md
-│       ├── architecture.md
-│       └── contributing.md
+│       ├── SUMMARY.md           # 目录结构
+│       ├── introduction.md      # 简介
+│       ├── getting-started.md   # 快速开始
+│       ├── architecture.md      # 架构概览
+│       ├── contributing.md      # 贡献指南
+│       ├── api/                 # API 参考文档
+│       │   ├── overview.md      # API 总览
+│       │   ├── admin-server-api.md  # Admin Server API 详细参考
+│       │   ├── daemon-api.md    # Daemon 用户 API
+│       │   ├── auth-flow.md     # 认证流程
+│       │   └── websocket-protocol.md  # WebSocket 协议
+│       ├── modules/             # 功能模块文档
+│       │   ├── identity.md      # 身份系统
+│       │   ├── encryption.md    # 加密系统
+│       │   ├── channels.md      # 频道管理
+│       │   ├── messages.md      # 消息系统
+│       │   ├── media.md         # 媒体处理
+│       │   ├── push-notifications.md  # 推送通知
+│       │   ├── offline-relay.md # 离线消息
+│       │   ├── sync.md          # 多设备同步
+│       │   ├── rbac.md          # 权限控制
+│       │   └── bots.md          # Bot 系统
+│       ├── configuration/       # 配置文档
+│       │   ├── admin-server.md  # Admin Server 配置参考
+│       │   ├── environment-variables.md  # 环境变量列表
+│       │   └── database-schema.md  # 数据库表结构
+│       └── deployment/          # 部署文档
+│           ├── quickstart.md    # 快速部署
+│           ├── production.md    # 生产环境部署
+│           ├── nginx-tls.md     # nginx + TLS 配置
+│           └── docker.md        # Docker 部署
 ├── Cargo.toml                   # Workspace 根配置
 ├── rust-toolchain.toml          # Rust 1.92
 ├── clippy.toml                  # Clippy 配置
@@ -296,8 +322,8 @@ cargo clippy --workspace
 | Phase 0 | 项目搭建、CI/CD、协议规范 | ✅ 完成 |
 | Phase 1 | 身份系统、端到端加密核心、客户端 UI | ✅ 完成 |
 | Phase 2 | P2P 消息传递（模式 C） | 开发中 |
-| Phase 3 | 社区服务器完善（模式 B） | 开发中 |
-| Phase 4 | 目录服务器 + 实名认证（模式 A） | 计划中 |
+| Phase 3 | 社区服务器完善（模式 B） | ✅ 完成 |
+| Phase 4 | 目录服务器 + 实名认证（模式 A） | ✅ 完成 |
 | Phase 5 | 全平台发布与打磨 | 计划中 |
 
 ---
@@ -308,9 +334,9 @@ cargo clippy --workspace
 |------|------|--------|
 | **本仓库** | 共享类型库 + Protobuf 协议 + 文档 | Rust · Protobuf |
 | [univona-client](https://github.com/univona/univona-client) | 跨平台客户端（Android/iOS/桌面） | Flutter · Rust FFI |
-| [univona-daemon](https://github.com/univona/univona-daemon) | 社区服务端 — 轻量级消息路由核心 | Rust · Axum · PostgreSQL |
-| [univona-panel](https://github.com/univona/univona-panel) | 管理面板 — 多 Daemon 统一管理 | Rust · React · Ant Design |
-| [univona-admin-server](https://github.com/univona/univona-admin-server) | 官方一体化服务端 | Rust · Axum |
+| [univona-daemon](https://github.com/univona/univona-daemon) | 社区服务端 — 轻量级消息路由核心（参考源，功能已集成到 Admin Server） | Rust · Axum · PostgreSQL |
+| [univona-panel](https://github.com/univona/univona-panel) | 旧版管理面板（已废弃，功能已内嵌到 Admin Server） | Rust · React · Ant Design |
+| [univona-admin-server](https://github.com/univona/univona-admin-server) | 官方一体化服务端（Panel + Daemon + 目录服务 + KYC + RBAC） | Rust · Axum · React |
 | [univona-docker-dev](https://github.com/univona/univona-docker-dev) | 开发环境 Docker 配置 | Docker Compose |
 
 ---
