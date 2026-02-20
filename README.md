@@ -334,8 +334,8 @@ cargo clippy --workspace
 |------|------|--------|
 | **本仓库** | 共享类型库 + Protobuf 协议 + 文档 | Rust · Protobuf |
 | [univona-client](https://github.com/univona/univona-client) | 跨平台客户端（Android/iOS/桌面） | Flutter · Rust FFI |
-| [univona-daemon](https://github.com/univona/univona-daemon) | 社区服务端 — 轻量级消息路由核心（参考源，功能已集成到 Admin Server） | Rust · Axum · PostgreSQL |
-| [univona-panel](https://github.com/univona/univona-panel) | 旧版管理面板（已废弃，功能已内嵌到 Admin Server） | Rust · React · Ant Design |
+| [univona-daemon](https://github.com/univona/univona-daemon) | 社区服务端 — 独立部署的轻量级消息路由核心，由 Panel 管理 | Rust · Axum · PostgreSQL |
+| [univona-panel](https://github.com/univona/univona-panel) | 社区管理面板 — 独立部署，可管理多个 Daemon 节点 | Rust · React · Ant Design |
 | [univona-admin-server](https://github.com/univona/univona-admin-server) | 官方一体化服务端（Panel + Daemon + 目录服务 + KYC + RBAC） | Rust · Axum · React |
 | [univona-docker-dev](https://github.com/univona/univona-docker-dev) | 开发环境 Docker 配置 | Docker Compose |
 
