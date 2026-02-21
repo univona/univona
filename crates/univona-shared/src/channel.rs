@@ -10,6 +10,8 @@ pub enum ChannelType {
     Private,
     /// 公告频道 (仅管理员可发送)
     Announce,
+    /// 私聊频道 (两人 DM)
+    Direct,
 }
 
 /// 频道加密策略

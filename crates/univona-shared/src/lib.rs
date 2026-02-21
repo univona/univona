@@ -1,6 +1,7 @@
 pub mod auth;
 pub mod channel;
 pub mod config;
+pub mod contacts;
 pub mod error;
 pub mod pow;
 pub mod proto;
@@ -16,6 +17,10 @@ pub use channel::{
     CreateChannelRequest, EncryptionPolicy, UpdateChannelRequest, UpdateEncryptionPolicyRequest,
 };
 pub use config::{ApnsConfig, FcmConfig, PanelConfig, PushConfig, ServerConfig};
+pub use contacts::{
+    ContactInfo, ContactRequestList, ContactRequestPayload, ContactRequestResponse,
+    LookupMemberRequest, LookupMemberResponse,
+};
 pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};
 pub use pow::{PowChallenge, PowSolution};
 pub use rbac::{Permission, Role};
