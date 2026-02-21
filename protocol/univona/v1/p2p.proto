@@ -1,0 +1,95 @@
+syntax = "proto3";
+package univona.v1;
+
+/// P2P session initialization request.
+/// Sent by the initiator to request a direct P2P connection with a peer.
+message P2pSessionInit {
+  /// Unique session ID (UUIDv4).
+  string session_id = 1;
+  /// Initiator's member ID.
+  string initiator_id = 2;
+  /// Target peer's member ID.
+  string target_id = 3;
+  /// Session type (audio, video, data, etc.).
+  P2pSessionType session_type = 4;
+  /// Initiator's public key for DTLS-SRTP (fingerprint).
+  string dtls_fingerprint = 5;
+  /// Timestamp.
+  int64 timestamp = 6;
+}
+
+/// SDP Offer — WebRTC Session Description Protocol offer.
+message P2pOffer {
+  /// Session ID this offer belongs to.
+  string session_id = 1;
+  /// SDP offer string.
+  string sdp = 2;
+  /// SDP type (usually "offer").
+  string sdp_type = 3;
+}
+
+/// SDP Answer — WebRTC Session Description Protocol answer.
+message P2pAnswer {
+  /// Session ID this answer belongs to.
+  string session_id = 1;
+  /// SDP answer string.
+  string sdp = 2;
+  /// SDP type (usually "answer").
+  string sdp_type = 3;
+}
+
+/// ICE Candidate — Interactive Connectivity Establishment candidate.
+message P2pIceCandidate {
+  /// Session ID this candidate belongs to.
+  string session_id = 1;
+  /// ICE candidate string.
+  string candidate = 2;
+  /// SDP media description index.
+  string sdp_mid = 3;
+  /// SDP media line index.
+  uint32 sdp_m_line_index = 4;
+  /// Username fragment.
+  string username_fragment = 5;
+}
+
+/// P2P session close notification.
+message P2pSessionClose {
+  /// Session ID being closed.
+  string session_id = 1;
+  /// Reason for closing.
+  P2pCloseReason reason = 2;
+  /// Additional detail message.
+  string detail = 3;
+}
+
+/// Type of P2P session.
+enum P2pSessionType {
+  P2P_SESSION_TYPE_UNSPECIFIED = 0;
+  /// Audio call.
+  P2P_SESSION_TYPE_AUDIO = 1;
+  /// Video call.
+  P2P_SESSION_TYPE_VIDEO = 2;
+  /// Data channel (file transfer, screen share, etc.).
+  P2P_SESSION_TYPE_DATA = 3;
+  /// Text messaging over P2P data channel.
+  P2P_SESSION_TYPE_MESSAGING = 4;
+}
+
+/// Reason for closing a P2P session.
+enum P2pCloseReason {
+  P2P_CLOSE_REASON_UNSPECIFIED = 0;
+  /// Normal hangup / session end.
+  P2P_CLOSE_REASON_NORMAL = 1;
+  /// Peer rejected the session.
+  P2P_CLOSE_REASON_REJECTED = 2;
+  /// Connection timeout.
+  P2P_CLOSE_REASON_TIMEOUT = 3;
+  /// ICE connection failed (NAT traversal failure).
+  P2P_CLOSE_REASON_ICE_FAILED = 4;
+  /// Network error.
+  P2P_CLOSE_REASON_NETWORK_ERROR = 5;
+  /// Peer is offline.
+  P2P_CLOSE_REASON_PEER_OFFLINE = 6;
+  /// Peer is busy (already in another session).
+  P2P_CLOSE_REASON_BUSY = 7;
+}
