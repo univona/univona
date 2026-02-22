@@ -32,6 +32,14 @@ pub struct ContactRequestResponse {
     pub channel_id: Option<String>,
     pub created_at: i64,
     pub updated_at: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_username: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_display_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_username: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_display_name: Option<String>,
 }
 
 /// 联系人信息（已接受的联系人）
