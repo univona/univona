@@ -104,6 +104,9 @@ pub struct ServerConfig {
     pub push: Option<PushConfig>,
     #[serde(default)]
     pub security: SecurityConfig,
+    /// 社区名称，用于联系人请求通知中标识来源社区。
+    #[serde(default = "default_community_name")]
+    pub community_name: String,
 }
 
 impl ServerConfig {
@@ -166,4 +169,8 @@ fn default_log_level() -> String {
 
 fn default_cors_origins() -> Vec<String> {
     vec!["http://localhost:3000".to_string()]
+}
+
+fn default_community_name() -> String {
+    "Univona Official".to_string()
 }
