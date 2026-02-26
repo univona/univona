@@ -57,3 +57,22 @@ pub struct ContactRequestList {
     pub incoming: Vec<ContactRequestResponse>,
     pub outgoing: Vec<ContactRequestResponse>,
 }
+
+/// 批量查询在线状态请求
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PresenceQuery {
+    pub member_ids: Vec<String>,
+}
+
+/// 单个成员的在线状态
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MemberPresence {
+    pub member_id: String,
+    pub online: bool,
+}
+
+/// 批量在线状态响应
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PresenceResponse {
+    pub members: Vec<MemberPresence>,
+}

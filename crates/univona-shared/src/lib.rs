@@ -19,7 +19,7 @@ pub use channel::{
 pub use config::{ApnsConfig, FcmConfig, PanelConfig, PushConfig, ServerConfig};
 pub use contacts::{
     ContactInfo, ContactRequestList, ContactRequestPayload, ContactRequestResponse,
-    LookupMemberRequest, LookupMemberResponse,
+    LookupMemberRequest, LookupMemberResponse, MemberPresence, PresenceQuery, PresenceResponse,
 };
 pub use error::{ApiResponse, AppError, PaginationInfo, PaginationParams};
 pub use pow::{PowChallenge, PowSolution};
