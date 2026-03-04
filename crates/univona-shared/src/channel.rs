@@ -107,6 +107,7 @@ pub struct ChannelMemberResponse {
     pub display_name: Option<String>,
     pub role: String,
     pub joined_at: i64,
+    pub muted_until: Option<i64>,
 }
 
 /// 添加频道成员请求
