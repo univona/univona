@@ -76,6 +76,7 @@ pub struct UpdateChannelRequest {
     pub channel_type: Option<ChannelType>,
     pub avatar_url: Option<String>,
     pub encryption_policy: Option<EncryptionPolicy>,
+    pub announcement: Option<String>,
 }
 
 /// 更新加密策略请求
@@ -95,6 +96,7 @@ pub struct ChannelResponse {
     pub created_by: String,
     pub member_count: i64,
     pub encryption_policy: EncryptionPolicy,
+    pub announcement: Option<String>,
     pub created_at: i64,
     pub updated_at: i64,
 }

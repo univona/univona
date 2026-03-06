@@ -11,6 +11,7 @@ pub mod zkp;
 
 pub use auth::{
     AuthChallenge, AuthResponse, AuthToken, DeviceRegistration, RefreshRequest, RegisterRequest,
+    UpdateProfileRequest,
 };
 pub use channel::{
     AddChannelMemberRequest, ChannelMemberResponse, ChannelResponse, ChannelType,
