@@ -77,3 +77,11 @@ pub struct RefreshRequest {
     /// The refresh token to exchange.
     pub refresh_token: String,
 }
+
+/// Update profile request (display name, bio, avatar).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateProfileRequest {
+    pub display_name: Option<String>,
+    pub bio: Option<String>,
+    pub avatar_url: Option<String>,
+}
